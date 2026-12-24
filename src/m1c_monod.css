@@ -1,0 +1,18 @@
+/* ---- 1-3 슬라이더 아래 눈금 ---- */
+.m1c-marks{position:relative;height:38px;margin:-3px 15px 0;font-size:13px;line-height:1.25;color:var(--ink2)}
+.m1c-marks>span{position:absolute;left:calc(var(--x)*100%);top:0;padding:4px 0 0 6px;border-left:2px solid #A9BFC1;display:grid;white-space:nowrap}
+.m1c-marks>.l{transform:translateX(-100%);padding:4px 6px 0 0;border-left:0;border-right:2px solid #A9BFC1;text-align:right}
+.m1c-marks b{font-weight:700;color:var(--ink)}
+.m1c-marks>span>i{font-style:normal}
+@media(max-width:559px),(max-height:519px){.m1c-chip{padding:2px 9px;gap:4px;font-size:13px}.m1c-chip b{font-size:16px}}
+/* ---- 1-4 마릿수 맞추기 ---- */
+.m1c-count{display:flex;align-items:center;gap:14px}
+.m1c-count .btn{width:56px;padding:0;font-size:26px}
+.m1c-count output{flex:1;text-align:center;font-weight:600}
+.m1c-count output b{font-size:24px;color:var(--X-d)}
+.m1c-count output i{font-style:normal;margin-left:10px;color:var(--ink2)}
+.m1c-count output i b{color:var(--N-d)}
+.m1c-feed{display:grid;gap:2px}
+.m1c-next{justify-self:start}
+.m1c-secret .prob .stem{font-size:17px}
+.m1c-nb{white-space:nowrap}

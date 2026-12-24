@@ -1,0 +1,5 @@
+/* ---- 1-1 직접 먹기 기록 ---- */
+.eat{display:grid;gap:5px}
+.eat .et{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:600}
+.eat .et b{font-size:18px}
+.eat .split .sb{height:44px}

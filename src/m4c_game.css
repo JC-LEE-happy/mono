@@ -1,0 +1,192 @@
+/* 4-6 모노 처리장 30일. 휴대폰에서는 게임 하나가 창 전체를 쓴다: 머리줄, 무대, 계기와 손잡이 */
+.p4c-game{--warm:#FFE3A3;--mud:#9A5B48}
+
+/* ---- 머리줄 ---- */
+.p4c-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:6px 10px 8px;background:var(--mist)}
+.p4c-day{font-size:24px;white-space:nowrap}
+.p4c-num{justify-self:end;font-size:14px;color:var(--ink2);white-space:nowrap}
+.p4c-num b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.p4c-strip{order:9;grid-column:1/-1;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;padding:7px 0 4px}
+.p4c-strip i{position:relative;height:17px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1.5px #B7CBCB}
+.p4c-strip i.good{background:#2E9C75;box-shadow:none;animation:p4c-pop .35s}
+.p4c-strip i.bad{background:linear-gradient(135deg,#E2543C 38%,#fff 38% 62%,#E2543C 62%);box-shadow:inset 0 0 0 1.5px #E2543C;animation:p4c-pop .35s}
+.p4c-strip i.now{background:linear-gradient(90deg,var(--S-f) var(--p,0%),#fff var(--p,0%));box-shadow:inset 0 0 0 2px var(--ink)}
+.p4c-strip i.ev::before{content:"";position:absolute;left:50%;top:-7px;margin-left:-4.5px;border:4.5px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.p4c-strip i.old::after{content:"";position:absolute;left:1px;right:1px;bottom:-5px;height:3px;border-radius:2px;background:#8FA5A9}
+@keyframes p4c-pop{from{transform:scale(1.7)}}
+
+/* ---- 계기 ---- */
+.p4c-core,.p4c-note,.p4c-end{display:grid;gap:12px}
+.p4c-gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.p4c-gauge{position:relative;display:grid;justify-items:center;align-content:start;padding:4px 2px 5px;border-radius:14px;line-height:1.2;text-align:center;transition:background .2s}
+.p4c-gauge .nm{order:-2;font-size:13px;font-weight:700;color:var(--ink2)}
+.p4c-gauge .face{order:-1;width:min(100%,82px)}
+.p4c-gauge svg{width:100%;overflow:visible}
+.p4c-gauge path{fill:none;stroke-width:8}
+.p4c-gauge .tr{stroke:#D3E0DF}.p4c-gauge .gd{stroke:#7CCFAF}
+.p4c-gauge .now,.p4c-gauge .was{stroke:var(--ink);stroke-width:4;stroke-linecap:round;transform-origin:40px 37px;transition:transform .15s linear}
+.p4c-gauge .was{stroke:#A9BCBF;stroke-width:3}
+.p4c-gauge circle{fill:var(--ink)}
+.p4c-gauge b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.p4c-gauge b small{margin-left:2px;font-weight:500;color:var(--mute)}
+.p4c-gauge .st{font-size:13px;font-weight:600;color:var(--ok);white-space:nowrap}
+.p4c-gauge.mid .st{color:var(--S-d)}.p4c-gauge.mid{background:#FFF8E6}
+.p4c-gauge.far .st,.p4c-gauge.far b{color:var(--no)}.p4c-gauge.far{background:var(--no-t)}
+.p4c-gauge.far .now{stroke:var(--no)}.p4c-gauge.far circle{fill:var(--no)}
+.p4c-gauge.lit{box-shadow:0 0 0 3px var(--S-f)}
+
+/* ---- 손잡이 ---- */
+.p4c-knobs{display:grid;gap:8px}
+.p4c-knob{display:grid;align-items:center;padding:8px;border-radius:16px;background:var(--mist)}
+.p4c-knob .sl,.p4c-knob .sl-t{display:contents}
+.p4c-knob label{grid-area:nm;font-size:16px;font-weight:700}
+.p4c-knob label::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:50%;background:var(--c)}
+.p4c-knob .re{grid-area:re;font-size:13px;color:var(--ink2);white-space:nowrap}
+.p4c-knob output{grid-area:val}
+.p4c-knob input{grid-area:in;margin:0}
+.p4c-knob .less{grid-area:less}.p4c-knob .more{grid-area:more}
+.p4c-knob.Qw .sl{--c:var(--mud);--cf:#D3A08D}.p4c-knob.Qw label::before{background:var(--mud)}
+.p4c-knob.Qr .sl{--c:var(--X);--cf:var(--X-f)}.p4c-knob.Qr label::before{background:var(--X)}
+.p4c-knob.A .sl{--c:var(--O);--cf:var(--O-f)}.p4c-knob.A label::before{background:var(--O)}
+.p4c-knob.shut{background:#F3E3DF}.p4c-knob.shut .re{color:var(--no);font-weight:600}
+.p4c-step{display:grid;place-items:center;min-width:44px;height:44px;padding:0;border:0;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 2px var(--line),0 2px 0 var(--line)}
+@media(hover:hover){.p4c-step:hover{background:#F7FCFB}}.p4c-step:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px var(--line)}
+.p4c-step svg path{stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;fill:none}
+.p4c-step:disabled{opacity:.4;pointer-events:none}
+
+/* ---- 버튼 줄 ---- */
+.p4c-btns{display:flex;flex-wrap:wrap;gap:8px}
+.p4c-btns .btn{flex:1 1 auto;padding:8px 14px}
+.p4c-btns .play{flex-grow:2}
+.p4c-btns .btn[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 3px 0 #000}
+.btn.sure{background:var(--no-t);box-shadow:inset 0 0 0 2px var(--no),0 3px 0 var(--no);color:#7B1F10}
+.p4c-lens:not(:disabled){background:#E9DDFB;box-shadow:inset 0 0 0 3px #7A5AB4,0 3px 0 #7A5AB4;animation:p4c-call 1s ease-in-out infinite alternate}
+@keyframes p4c-call{to{background:#CDB4F0}}
+
+/* ---- 판 ---- */
+.p4c-sheet,.p4c-ask{display:grid;gap:10px;align-content:start}
+.p4c-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.p4c-head h2{outline:0}
+.p4c-head canvas{width:72px;height:60px}
+.p4c-opts{display:grid;gap:8px}
+.p4c-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.p4c-opts .btn{justify-content:flex-start;text-align:left}
+.p4c-opts small{display:block;font-weight:500;color:var(--ink2)}
+.p4c-opts .btn.no{opacity:1;background:var(--no-t);box-shadow:inset 0 0 0 2px var(--no);color:#7B1F10}
+.p4c-why{padding:10px 14px;border-radius:14px;font-weight:500}
+.p4c-why.ok{background:var(--ok-t);color:#064A35}.p4c-why.no{background:var(--no-t);color:#7B1F10}
+.p4c-why b{display:block}
+.p4c-log{display:flex;flex-wrap:wrap;gap:6px}
+.p4c-log span{padding:3px 11px;border-radius:999px;background:#fff;font-size:14px;white-space:nowrap}
+
+/* ---- 인수인계 쪽지 ---- */
+.p4c-note table{width:100%;border-collapse:collapse;font-size:15px}
+.p4c-note th,.p4c-note td{padding:9px 8px 9px 0;text-align:left;vertical-align:top;border-bottom:2px solid var(--line)}
+.p4c-note thead th{padding:0 8px 5px 0;font-size:14px;font-weight:600;color:var(--mute)}
+.p4c-note tbody th{font-family:var(--display);font-size:19px;font-weight:400;white-space:nowrap}
+.p4c-note tbody th small{display:block;font-family:var(--body,inherit);font-size:13px;color:var(--mute)}
+.p4c-note td:nth-child(2){white-space:nowrap}
+.p4c-note td b{white-space:nowrap}
+
+/* ---- 결과 ---- */
+.p4c-grade{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
+.p4c-grade p{flex-basis:100%;font-size:14px;color:var(--ink2)}
+.p4c-stamp{padding:3px 12px;border:3px solid var(--no);border-radius:10px;color:var(--no);font-family:var(--display);font-size:18px;transform:rotate(-5deg)}
+.p4c-sum{font-size:16px;color:var(--ink2)}.p4c-sum b{font-size:22px;color:var(--ink)}.p4c-sum span{margin-left:14px;white-space:nowrap}.p4c-sum span b{font-size:18px}
+.p4c-cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px 3px}                                /* 열흘씩 세 줄 */
+.p4c-cal button{position:relative;display:grid;justify-items:center;align-content:start;gap:1px;min-width:0;min-height:56px;padding:4px 0 5px;border:0;border-radius:9px;line-height:1.2;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.p4c-cal small{font-weight:500;white-space:nowrap}
+.p4c-cal i{line-height:0}.p4c-cal path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.p4c-cal .good{background:var(--ok-t);color:#064A35}.p4c-cal .bad{background:#F9CDC1;color:#7B1F10}
+.p4c-cal .old::after{content:"";position:absolute;left:5px;right:5px;bottom:1px;height:3px;border-radius:2px;background:#7F969B}
+.p4c-cal [aria-pressed=true]{box-shadow:0 0 0 3px var(--S)}
+.p4c-end .p4c-btns{position:sticky;bottom:0;z-index:2;padding:6px 0 8px;background:#fff}
+.p4c-pick{font-size:15px;color:var(--ink2)}.p4c-pick b{color:var(--ink)}
+.p4c-end .say p{font-size:16px;line-height:1.5;min-height:calc(3lh + 18px)}                       /* 다른 날을 눌러도 달력이 덜 움직인다 */
+.p4c-game.is-end .p4c-num{display:none}
+
+/* ---- 무대 위: 모노의 한마디, 손잡이에서 계기로 가는 빛 ---- */
+.p4c-say{position:absolute;left:8px;top:6px;max-width:calc(100% - 16px);grid-template-columns:62px minmax(0,1fr);gap:4px;opacity:0;transform:translateY(-8px);pointer-events:none!important;transition:opacity .25s,transform .25s}
+.p4c-say.on{opacity:1;transform:none}
+.p4c-say canvas{width:62px;height:46px}
+.p4c-say p{padding:7px 13px;font-size:15px;line-height:1.4;text-wrap:balance;background:#fff;box-shadow:0 3px 0 #0b2f3526}
+.p4c-say p::before{border-right-color:#fff}
+.p4c-wires{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .3s;--c:var(--mud)}
+.p4c-wires.on{opacity:1}
+.p4c-wires.Qr{--c:var(--X)}.p4c-wires.A{--c:var(--O)}
+.p4c-wires path{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 11;filter:drop-shadow(0 0 1.5px #fff);animation:p4c-run .5s linear infinite}
+.p4c-wires circle{fill:var(--c);stroke:#fff;stroke-width:2.5}
+@keyframes p4c-run{to{stroke-dashoffset:-13}}
+
+/* ---- 넓은 화면: 머리줄은 무대 위 한 줄, 조작부는 무대 오른쪽 ---- */
+@media(min-width:900px) and (min-height:520px){
+  .p4c-game.scene.side{--bar:58px;--all:max(600px,calc(100vh - var(--head,118px)))}
+  .p4c-bar{height:var(--bar);grid-template-columns:auto minmax(0,1fr) auto auto;gap:22px;padding:0 var(--gut)}
+  .p4c-day{min-width:4.6em;font-size:28px}
+  .p4c-num{font-size:15px}.p4c-num b{font-size:21px}
+  .p4c-strip{order:0;grid-column:auto;gap:3px;padding:8px 0 5px}
+  .p4c-strip i{height:24px;border-radius:5px}
+  .p4c-game.scene.side>.stagebox{height:calc(var(--all) - var(--bar))}
+  .p4c-game.scene.side>.panel{top:calc(var(--bar) + 14px);max-height:calc(var(--all) - var(--bar) - 28px);padding:18px 20px 20px}
+  .p4c-gauge .face{width:min(100%,94px)}
+  .p4c-gauge b{font-size:18px}
+  .p4c-end .p4c-btns{bottom:-20px;margin-bottom:-20px;padding-bottom:20px}
+  .p4c-knob{grid-template:"nm re val" auto "less in more" auto / 44px minmax(0,1fr) 44px;gap:2px 12px;padding:9px 12px 10px}
+  .p4c-knob{grid-template:"nm nm re val val" auto "less in in in more" auto / 44px auto minmax(0,1fr) auto 44px}
+  .p4c-game.is-card .p4c-knobs,.p4c-game.is-card .p4c-core .p4c-btns{display:none}
+  .p4c-say{left:var(--gut);top:16px;max-width:430px;grid-template-columns:78px minmax(0,1fr);gap:8px}
+  .p4c-say canvas{width:78px;height:58px}
+  .p4c-say p{font-size:16px;padding:10px 16px}
+}
+
+/* 낮은 노트북 화면. 머리줄이 게임을 가리지 않게 함께 말려 올라간다 */
+@media(min-width:900px) and (min-height:520px) and (max-height:640px){body:has(.p4c-game) .top{position:relative}}
+@media(min-width:900px) and (min-height:520px) and (max-height:780px){
+  .p4c-game.scene.side{--all:max(560px,calc(100vh - var(--head,118px)))}
+  .p4c-game.scene.side>.panel{top:calc(var(--bar) + 10px);max-height:calc(var(--all) - var(--bar) - 20px);padding:12px 18px 14px}
+  .p4c-core{gap:8px}.p4c-knobs{gap:6px}.p4c-knob{padding:6px 12px 7px}.p4c-gauge .face{width:min(100%,78px)}
+}
+
+/* ---- 좁은 화면 ---- */
+@media(max-width:899px),(max-height:519px){
+  .p4c-game{scroll-margin-top:-12px}
+  .p4c-game:is(.is-intro,.is-end)>.p4c-bar{display:none}
+  .p4c-game.scene.side>.stagebox{position:relative;z-index:0;height:clamp(230px,34vh,330px)}
+  .p4c-game.scene.side.is-end>.stagebox{height:clamp(220px,28vh,300px)}
+  .p4c-end{gap:10px}.p4c-end .say{grid-template-columns:62px minmax(0,1fr)}.p4c-end .say canvas{width:62px;height:46px}.p4c-end .say p{padding:9px 13px;font-size:15px}
+  .p4c-game>.panel{position:relative;padding:14px 12px 16px}
+  .p4c-game.is-run,.p4c-game.is-hold,.p4c-game.is-card{display:grid;grid-template-rows:auto minmax(172px,1fr) auto;height:100vh;height:100svh;min-height:500px}
+  .p4c-game.is-run>.stagebox,.p4c-game.is-hold>.stagebox,.p4c-game.is-card>.stagebox{height:auto!important}
+  .p4c-game.is-run>.panel,.p4c-game.is-hold>.panel,.p4c-game.is-card>.panel{padding:6px 8px 10px}
+  .p4c-core{gap:7px}
+  .p4c-knobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .p4c-knob{grid-template:"nm nm" auto "val val" auto "re re" auto "in in" 38px "less more" auto / 1fr 1fr;gap:0 6px;padding:7px 8px 8px;line-height:1.25}
+  .p4c-knob output{font-size:18px}
+  .p4c-knob input{height:42px;margin:-2px 0}
+  .p4c-step{min-width:0;width:100%}
+  .p4c-sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;min-height:100%;padding:14px 16px 16px;border-radius:22px 22px 0 0;background:#FFF6E0;box-shadow:0 -10px 30px #04262e40;animation:p4c-up .28s ease-out}
+  .p4c-sheet h2{font-size:23px}
+  .p4c-sheet p{font-size:15px;line-height:1.5}
+  .p4c-head canvas{width:58px;height:48px}
+  .p4c-opts .btn{padding:7px 14px;font-size:15px}
+  .p4c-ask .say p{background:#fff}.p4c-ask .say p::before{border-right-color:#fff}
+}
+/* 아주 낮은 휴대폰: 계기와 손잡이의 틈을 줄여 멈춤 단추까지 보이게 한다 */
+@media(max-width:559px) and (max-height:609px),(max-height:345px) and (orientation:landscape){
+  .p4c-game:is(.is-run,.is-hold,.is-card)>.p4c-bar{padding-block:5px 4px;gap:3px 10px}.p4c-day{font-size:20px}
+  .p4c-core{gap:5px}.p4c-gauges{gap:4px}.p4c-gauge{padding:2px 2px 3px;line-height:1.14}.p4c-gauge .face{width:min(100%,64px)}
+  .p4c-knob{grid-template:"nm nm" auto "val val" auto "re re" auto "in in" 31px "less more" auto / 1fr 1fr;padding:5px 7px 6px;line-height:1.18}.p4c-knob input{height:38px;margin:-4px 0}
+  .p4c-game.is-run>.panel,.p4c-game.is-hold>.panel,.p4c-game.is-card>.panel{padding:4px 8px 7px}
+}
+@media(min-width:600px) and (max-width:899px) and (min-height:520px){.p4c-game.scene.side.is-intro>.stagebox{height:clamp(320px,42vh,460px)}.p4c-game.scene.side.is-end>.stagebox{height:clamp(300px,36vh,420px)}}
+/* 가로로 든 휴대폰: 왼쪽에 머리줄과 무대, 오른쪽에 조작부 */
+@media(min-width:560px) and (max-height:519px) and (orientation:landscape){
+  .p4c-game.scene.side{grid-template:auto 1fr/minmax(0,1.15fr) minmax(0,1fr);height:auto;min-height:0}
+  .p4c-game.scene.side:is(.is-run,.is-hold,.is-card)>.stagebox{position:sticky;top:0;height:calc(100svh - 74px)!important}
+  .p4c-game.scene.side:is(.is-intro,.is-end)>.stagebox{position:sticky;top:0;height:100vh;height:100svh}
+  .p4c-game.scene.side>.panel{grid-area:1/2/3/3}
+  .p4c-game.is-card .p4c-core{display:none}
+  .p4c-sheet{position:relative;border-radius:0;box-shadow:none}
+  .p4c-game.is-card>.panel{padding:0}
+}
+@keyframes p4c-up{from{transform:translateY(40%);opacity:0}}

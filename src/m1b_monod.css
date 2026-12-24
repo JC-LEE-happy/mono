@@ -1,0 +1,56 @@
+/* 1-2 누가 빨리 자랄까. 사상이의 보라는 이 장면에서만 쓴다 */
+.m1b-lab,.m1b-steps,.m1b-need,.m1b-mix{--V:#7A5AB4;--V-f:#CDB4F0;--V-d:#54398A}
+
+/* 무대 위 이름표: 칸마다 왼쪽에 이름, 오른쪽에 마릿수 */
+.m1b-lab{position:absolute;left:0;top:0;height:100%;display:grid;grid-template-columns:1fr 1fr}
+.m1b-lab>div{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:68px 26px 0 var(--gut);--c:var(--X-d)}
+.m1b-lab>div.V{padding-left:28px;--c:var(--V-d)}
+.m1b-tag{display:grid;background:#fff;border-radius:16px;padding:7px 15px 8px;line-height:1.4;box-shadow:0 2px 0 #0b2f3526}
+.m1b-tag b{font:800 22px/1.2 var(--display);font-synthesis:none;color:var(--c)}
+.m1b-tag span{font-size:15px;font-weight:600}
+.m1b-tag small{color:var(--ink2)}
+.m1b-tag i{font-family:var(--math);font-size:1.12em}
+.m1b-tag sub{font-size:.8em;line-height:0}
+.m1b-n{color:#fff;font-size:17px;font-weight:600;white-space:nowrap;line-height:1}
+.m1b-n b{display:inline-block;transform-origin:50% 80%;font:800 44px/1 var(--display);font-synthesis:none;margin-right:3px}
+.m1b-lab.stack{grid-template-columns:none;grid-template-rows:1fr 1fr}
+.m1b-lab.stack>div{padding:8px var(--gut) 0}
+.m1b-lab.stack>div.V{padding-top:26px}
+.m1b-lab:is(.stack,.low) .m1b-n b{font-size:30px}
+.m1b-lab.stack.mini .m1b-tag{padding:3px 13px 4px}
+.m1b-lab.stack.mini :is(span,small){display:none}
+.chips.m1b-mid{top:50%;left:var(--mid);transform:translate(-50%,-50%);flex-wrap:nowrap}
+/* 낮은 무대(가로로 눕힌 휴대폰)에서는 숫자표를 칸막이 아래쪽에 둔다 */
+.m1b-lab.low>div{padding-top:8px}
+.m1b-lab.low small,.m1b-lab.low.mini span{display:none}
+.m1b-lab.low~.chips.m1b-mid{top:auto;bottom:8px;transform:translateX(-50%)}
+
+/* 지금 몇 번째인지. 끝난 판은 더 많아진 쪽의 색이 된다 */
+.m1b-steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.m1b-steps button{position:relative;display:grid;justify-items:center;align-content:start;min-height:62px;padding:2px 0 0;border:0;background:none;font-size:13px;font-weight:600;line-height:1.35;color:var(--mute)}
+.m1b-steps button:disabled{cursor:default}
+.m1b-steps button+button::before{content:"";position:absolute;top:14px;right:calc(50% + 16px);width:calc(100% - 32px);height:2px;background:var(--line)}
+.m1b-steps i{display:grid;place-items:center;width:26px;height:26px;margin-bottom:2px;border-radius:50%;background:var(--N-t);font-style:normal;font-size:14px;font-weight:700}
+.m1b-steps button[aria-current]{color:var(--ink)}
+.m1b-steps button[aria-current] i{box-shadow:0 0 0 3px var(--ink)}
+.m1b-steps :is(.X,.V,.T){color:var(--ink)}
+.m1b-steps .X i{background:var(--X-f)}.m1b-steps .V i{background:var(--V-f)}.m1b-steps .T i{background:linear-gradient(90deg,var(--X-f) 50%,var(--V-f) 50%)}
+.m1b-steps .X small{color:var(--X-d)}.m1b-steps .V small{color:var(--V-d)}
+/* 예측 보기 셋은 짧아서 한 줄에 놓는다. 휴대폰 첫 화면에 다 들어온다 */
+.m1b-steps~.predict>.pred:not(.mine,.hit,.miss){grid-template-columns:repeat(3,1fr)}
+.m1b-steps~.predict>.pred>:is(p,.skip){grid-column:1/-1}
+.m1b-steps~.predict>.pred .btn{justify-content:center}
+.m1b-q{font-size:18px;font-weight:600;line-height:1.55}
+.m1b-steps~* :is(.btn,.row){scroll-margin-bottom:18px}
+
+/* 버티는 데 필요한 S: 노란 막대(지금 S)가 닿는 균만 버틴다 */
+.m1b-need .st{font-size:15px;font-weight:600}
+.m1b-need .st small{font-weight:500;color:var(--mute)}
+.m1b-need .tr{position:relative;height:12px;margin:30px 0 28px;border-radius:9px;background:#DDE7E6}
+.m1b-need .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--S-f)}
+.m1b-need .tr span{position:absolute;transform:translateX(-50%);font-size:14px;font-weight:700;white-space:nowrap}
+.m1b-need .tr span::after{content:"";position:absolute;left:50%;margin-left:-2px;width:4px;height:20px;border-radius:2px;background:currentColor}
+.m1b-need .X{bottom:18px;color:var(--X-d)}.m1b-need .X::after{top:100%}
+.m1b-need .V{top:18px;color:var(--V-d)}.m1b-need .V::after{bottom:100%}
+.m1b-need .low{opacity:.68}
+.m1b-mix .sg.V{background:var(--V-f)}

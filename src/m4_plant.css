@@ -1,0 +1,57 @@
+/* ---- 4-1, 4-2 ---- */
+.p4-todo{font-size:17px;font-weight:600;line-height:1.5}
+.p4-hot{outline:3px solid var(--S-f);outline-offset:7px;border-radius:12px}
+.p4-col{display:grid;gap:12px;align-content:start}
+.p4-col>.p4-hot{margin:4px 0 8px}.p4-act .p4-hot{outline-offset:4px}
+.chip.W{--c:var(--aqua)}
+.p4-way .chip span:empty,.p4-run .chip span:empty{display:none}
+
+/* 4-1 넓은 화면에서는 무대 아래에 세 칸으로 놓는다 */
+@media(min-width:900px) and (min-height:520px){
+  .p4-way .chips{left:calc(var(--gut) + 104px)}
+  .p4-way .panel{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);gap:14px 32px;align-items:start}
+  .p4-way .panel>*{grid-column:1/-1}
+  .p4-way .p4-intro{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 36px}
+  .p4-way .predict:not([hidden]){display:contents}
+  .p4-way .panel>.p4-todo{grid-column:1}
+  .p4-way .panel>.fb,.p4-way .pred{grid-column:2/-1}
+  .p4-way .pred:not(.mine,.hit,.miss){grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .p4-way .pred .stem,.p4-way .pred .skip{grid-column:1/-1}
+  .p4-way .rest:not(.p4-intro){grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);gap:14px 32px;grid-template-columns:subgrid;align-items:start}
+  .p4-way .eqcard .eqn{font-size:18px}
+}
+
+/* 좁은 화면에서는 단추를 슬라이더 바로 아래로 올린다 */
+@media(max-width:899px),(max-height:519px){
+  .p4-way .chips{flex-wrap:nowrap}.p4-way .chip{gap:6px;padding:5px 11px}.p4-way .chip b{font-size:16px}
+  .p4-way .rest:not(.p4-intro) .p4-col{display:contents}
+  .p4-act{order:1}.p4-plot,.p4-ruler{order:2}.p4-way .eqcard{order:3}
+}
+
+/* 체류시간 눈금자 */
+.p4-ruler{position:relative;padding:28px 0 22px;font-size:13px}
+.p4-ruler .rg{position:relative;height:25px}
+.p4-ruler .rg i{position:absolute;top:3px;height:18px;border-radius:7px;background:#CBE6DC}
+.p4-ruler .rg.on i{background:#4DB690}
+.p4-ruler .rg span{position:absolute;z-index:1;top:3px;padding:0 5px 0 1px;line-height:18px;background:#fff;white-space:nowrap;color:var(--ink2)}
+.p4-ruler .rg.on span{color:var(--ink);font-weight:700}
+.p4-ruler .ax{position:absolute;left:0;right:0;bottom:0;height:22px;border-top:1px solid #A9BFC1;color:var(--mute)}
+.p4-ruler .ax span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.p4-ruler .ax span:first-child{transform:none}.p4-ruler .ax span:last-child{transform:translateX(-100%)}
+.p4-ruler .pin{position:absolute;top:24px;bottom:18px;width:5px;margin-left:-2.5px;border-radius:4px;background:var(--aqua);box-shadow:0 0 0 2px #fff;transition:left .2s}
+.p4-ruler .pin.X{background:var(--X)}
+.p4-ruler .pin b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px}
+
+/* ---- 4-2 ---- */
+.p4-run .panel .eqn{font-size:19px}
+.p4-run .p4-hot{margin:8px 0 10px}
+.p4-srt{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:12px;align-items:center}
+.p4-srt .btn{padding:0;font-size:22px}
+.p4-loose{position:relative;margin:-8px 58px 0;height:22px;font-size:13px;color:var(--ink2)}
+.p4-loose i{display:block;width:54%;padding:1px 0 0;border-top:3px solid var(--X-f);font-style:normal;white-space:nowrap}
+.p4-led .split .sb{height:46px}
+.p4-led .sg.W{background:#E2AE97}.p4-led .sg.Z{background:none}
+@media(max-width:560px),(max-height:519px){.p4-run .chip{flex:none;gap:6px;padding:5px 11px}.p4-run .chip b{font-size:16px}.p4-run .chip.N{display:none}}
+.p4-run .chip i.more{font-style:normal}
+@media(max-width:400px){.p4-run .chip i.more{display:none}}
+@media(min-width:900px) and (min-height:520px){.p4-run .chip.X>span::after{content:'(MLVSS)'}}

@@ -1,0 +1,43 @@
+/* 4-3 설계 지도와 판 고르기, 4-4 판정, 4-5 컵 */
+.p4b-map{position:relative;-webkit-user-select:none;user-select:none}
+.p4b-map svg{width:100%;font-family:var(--body);cursor:pointer}
+.p4b-map text{font-size:13px;fill:var(--ink2)}
+.p4b-map .ax{font-weight:600}
+.p4b-map .nm{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#ffffffb0;stroke-width:3px}
+.p4b-map .no{font-weight:700;fill:var(--no);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.p4b-map .bg{fill:#F3F7F7}
+.p4b-map .bd{fill:#2C97A0;fill-opacity:.15;stroke:#2C97A0;stroke-opacity:.5;stroke-width:1}
+.p4b-map .half{fill:#43BF8F;fill-opacity:.3}
+.p4b-map .ok{fill:#43BF8F;stroke:#0C7A57;stroke-width:2.5;stroke-linejoin:round}
+.p4b-map .gap{fill:none;stroke:var(--no);stroke-width:2;stroke-dasharray:5 4}
+.p4b-dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;touch-action:none;cursor:grab}
+.p4b-dot svg{overflow:visible;cursor:inherit}
+.p4b-dot circle{fill:var(--ink);stroke:#fff;stroke-width:3}
+.p4b-dot path{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.p4b-dot.x .v,.p4b-dot.y .h,.p4b-dot.in path{display:none}
+.p4b-dot.in circle{r:6px}
+.p4b-bods{display:flex;align-items:center;gap:10px}
+.p4b-bods>span{flex:none;font-size:15px;font-weight:600;line-height:1.2}
+.p4b-bods small{display:block;font-weight:500;color:var(--mute)}
+.p4b-bods .seg{flex:1;flex-wrap:nowrap}
+.p4b-bods .seg button{padding:6px 4px}
+.p4b-bods .done::after{content:"";display:inline-block;width:5px;height:10px;margin:0 0 1px 8px;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.p4b-hands{display:grid;gap:4px}
+.p4b-mini{border-radius:16px}
+.p4b-tab{border-collapse:collapse;width:100%;font-size:15px}
+.p4b-tab :is(th,td){padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.p4b-two{display:grid;gap:8px}
+.p4b-two>div{display:flex;align-items:center;gap:12px}
+.p4b-two b{font-size:18px}
+.p4b-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.p4b-head span{color:var(--ink2)}.p4b-head span b{color:var(--ink);font-size:18px}
+.p4b-three .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p4b-three .opt{gap:8px;padding:8px 10px}
+.p4b-tab.num :is(th,td){text-align:right;padding:8px 4px;line-height:1.3;font-variant-numeric:tabular-nums}
+.p4b-tab.num :is(th,td):first-child{text-align:left}
+.p4b-tab.num td{font-size:17px;font-weight:700}
+.p4b-tab.num tr:first-child th{font-size:13px;font-weight:500;color:var(--ink2)}
+@media (max-width:480px){.p4b-sum .eqn{font-size:18px}}
+.p4b-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+/* 한 줄로 쌓이는 화면에서는 모노의 착각을 맨 뒤로 보낸다 */
+@media(max-width:899px),(max-height:519px){.p4b-flow>.stack{display:contents}.p4b-flow .fix{order:1}}

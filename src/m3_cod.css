@@ -1,0 +1,65 @@
+/* m3_cod.css  단원 3의 3-1, 3-2 */
+
+/* ---- 3-1 실험 노트와 이름 붙이기 ---- */
+.c3-tip{color:var(--ink2);min-height:3.2em}
+.c3-q{font-size:18px;font-weight:600}
+.c3-quiz{display:grid;gap:9px}
+.c3-quiz .btn.got{opacity:1;background:var(--ok-t);box-shadow:none;color:#064A35;justify-content:space-between}
+.c3-quiz .got span{font-weight:500}
+.c3-note{background:#FFF9E8;border-radius:14px;padding:10px 16px 6px}
+.c3-note h3{font-size:15px;color:var(--S-d)}
+.c3-note div{display:flex;justify-content:space-between;align-items:baseline;min-height:34px;border-top:1px solid #EADFC0;padding-top:4px}
+.c3-note h3+div{border-top:0}
+.c3-note b{font-size:18px;font-variant-numeric:tabular-nums}
+/* 넓은 화면의 무대에는 세 무게가 이름과 함께 적혀 있다. 답을 고른 뒤에는 노트를 접어 자리를 낸다 */
+@media(min-width:900px) and (min-height:520px){.c3-quiz:not([hidden])~.fb:not([hidden])~.c3-note{display:none}}
+
+/* ---- 3-1 고형물 이름표 ---- */
+.c3-names{gap:20px}
+.c3-grid{display:grid;grid-template-columns:minmax(76px,.9fr) repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.c3-h{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;font-size:14px;line-height:1.3;color:var(--ink2);padding:2px}
+.c3-h b{font-size:18px;color:var(--ink)}
+.c3-cell{min-height:58px;border:0;border-radius:12px;background:var(--mist);box-shadow:inset 0 0 0 2px var(--line);font-weight:700;font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}
+@media(hover:hover){.c3-cell:hover{background:#DFF0EB}}
+.c3-cell.sum{background:#fff;border-style:none}
+.c3-cell.on{background:var(--S-t);box-shadow:inset 0 0 0 2px var(--S-f)}
+.c3-cell.on.given{background:var(--N-t);box-shadow:inset 0 0 0 2px var(--line)}
+.c3-cell.goal{box-shadow:inset 0 0 0 3px var(--ink)}
+.c3-cell small{display:block;font-weight:600;color:var(--ink2)}
+.c3-side{display:grid;gap:12px;align-content:center}
+.c3-msg{min-height:5em;font-size:17px}
+@media(min-width:900px){.c3-names{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;padding:22px 26px}}
+
+/* ---- 3-2 산소 넣기, 결과, 막대 ---- */
+.c3-box{display:grid;gap:14px}
+.c3-puzzle>.pred{display:none}
+.c3-step{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.c3-dyes{display:none;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--ink2)}
+.c3-dyes span{display:inline-flex;align-items:center;gap:6px}
+.c3-dyes i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;line-height:1}
+.c3-dyes .C{background:#4B5B60;color:#fff}.c3-dyes .H{background:#F4F7F7;color:#0B2F35;box-shadow:inset 0 0 0 1.5px #8FA5A8}.c3-dyes .O{background:#5AA2F5;color:#07264D}.c3-dyes .N{background:#58C39A;color:#07382A}
+@media(max-width:899px),(max-height:519px){.c3-dyes{display:flex}}
+.c3-count{text-align:center;font-size:18px;font-weight:600;color:var(--O-d)}
+.c3-count b{font-size:28px;font-variant-numeric:tabular-nums}
+.c3-info{display:grid;gap:8px;align-content:center;min-height:62px;padding:10px 16px;border-radius:16px;background:var(--mist);font-weight:500}
+.c3-switch{display:inline-flex;align-items:center;gap:10px;justify-self:start;min-height:44px;padding:4px 4px;border:0;background:none;font-weight:600;font-size:16px}
+.c3-switch i{position:relative;width:50px;height:28px;border-radius:14px;background:#B9CACB;transition:background .15s}
+.c3-switch i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.c3-switch[aria-checked=true] i{background:var(--O)}
+.c3-switch[aria-checked=true] i::after{transform:translateX(22px)}
+.c3-chart{display:grid;gap:4px}
+.c3-chart>p{font-size:14px;color:var(--ink2)}
+.c3-bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.c3-bars.two{grid-auto-flow:row;grid-template-columns:76px 76px 1fr;align-items:center;gap:8px}
+.c3-bars>p{font-size:14px;color:var(--ink2);padding-left:6px}
+.c3-bars:not(.two)>p{display:none}
+.c3-bar{display:grid;justify-items:center;gap:3px;padding:6px 0 7px;border:0;border-radius:12px;background:none;font-size:14px;font-weight:600;line-height:1.3}
+@media(hover:hover){.c3-bar:hover{background:var(--mist)}}
+.c3-bar[aria-pressed=true]{background:var(--O-t)}
+.c3-bar b{font-size:16px;font-variant-numeric:tabular-nums}
+.c3-bar .tr{display:flex;flex-direction:column;justify-content:flex-end;width:30px;height:70px;border-bottom:2px solid var(--ink)}
+.c3-bar i{border-radius:5px 5px 0 0;background:var(--O);transition:height .5s}
+.c3-bar i.hi{background:var(--O-f);margin-bottom:-5px}
+.c3-sub{line-height:0;font-size:.74em}
+.c3-hint{font-size:14px;color:var(--ink2)}
+.c3-rx{padding:10px 14px;border-radius:14px;background:var(--N-t);font-weight:600;font-size:15px;text-align:center}
